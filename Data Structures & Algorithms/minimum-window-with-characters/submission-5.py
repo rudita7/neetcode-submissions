@@ -1,0 +1,25 @@
+class Solution:
+    def minWindow(self, s: str, t: str) -> str:
+        if len(s) < len(t):
+            return ""
+        res = float("inf")
+        output = []
+        count = defaultdict(int)
+        countS = defaultdict(int)
+        for c in t:
+            count[c] += 1
+        l = 0
+        for r in range(len(s)):
+            if s[r] in count:
+                countS[s[r]] += 1
+            if count == countS:
+                while count == countS:
+                    if s[l] in count:
+                        countS[s[l]] -= 1
+                    l += 1
+                length = r-l+2
+                if res > length:
+                    output.append(s[l-1:r+1])
+        return output[-1]
+
+
